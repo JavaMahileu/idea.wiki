@@ -272,7 +272,7 @@ Don't use `I` prefix for Interface name. Use `Impl` suffix for implementation cl
 ```java
 // Do it like this:
 public interface MyService {}
-public class MyServiceImpl {}
+public class MyServiceImpl implements MyService {}
 // Not like this:
 public interface IMySevice {}
 ```
