@@ -12,6 +12,7 @@ The REST API provide programmatic access to read and write app data. Author a ne
 * [Tags](#tags)
  * [GET /api/v1/tags](#get-apiv1tags): List all tags
  * [GET /api/v1/tags/{tagId}](#get-apiv1tagstagid): List the tag with specified ID
+ * [GET /api/v1/tags/{tagId}/ideas](): List all ideas for tag `tagId`
 
 ### **Users** 
 #### **POST `/api/v1/users`** 
@@ -172,26 +173,48 @@ Content-Type: application/json
             "rel": "self",
             "href": "http://localhost/api/v1/tags/1"
         }
-    ],
-    "ideas":[  
-        {  
-            "id": 1,
-            "title": "Bar",
-            "description": "Lorem ipsum",
-            "rating": 5,
-            "links":[  
-                {  
-                    "rel":"author",
-                    "href":"http://localhost/api/v1/users/1"
-                },
-                {  
-                    "rel":"self",
-                    "href":"http://localhost/api/v1/ideas/1"
-                }
-            ],
-            "createdAt":"2014-02-12T10:00Z",
-            "lastModifiedAt":"2014-10-05T00:00Z"
-        }
     ]
 }
+```
+
+#### **GET `/api/v1/tags/{tagId}/ideas`**
+List all ideas for tag `tagId`
+
+##### Resource Information
+| Tables        | Are           |
+| ------------- |:-------------:|
+| Response formats         | JSON |
+| Requires authentication? |  No |
+
+##### Example Request
+```javascript
+GET api/v1/tags/1/ideas HTTP/1.1
+Accept: application/json
+Host: localhost:8080
+```
+
+##### Example Result
+```javascript
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {  
+        "title":"Bar",
+        "description":"Lorem ipsum",
+        "rating":5,
+        "links":[  
+            {  
+                "rel":"author",
+                "href":"http://localhost/api/v1/users/1"
+            },
+            {  
+                "rel":"self",
+                "href":"http://localhost/api/v1/ideas/1"
+            }
+        ],
+        "id":1,
+        "createdAt":"2014-02-12T10:00Z",
+        "lastModifiedAt":"2014-10-05T00:00Z"
+    }
+]
 ```
