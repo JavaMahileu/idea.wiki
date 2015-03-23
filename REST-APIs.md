@@ -12,7 +12,7 @@ The REST API provide programmatic access to read and write app data. Author a ne
 * [Tags](#tags)
  * [GET /api/v1/tags](#get-apiv1tags): List all tags
  * [GET /api/v1/tags/{tagId}](#get-apiv1tagstagid): List the tag with specified ID
- * [GET /api/v1/tags/{tagId}/ideas](##get-apiv1tagstagidideas): List all ideas for tag `tagId`
+ * [GET /api/v1/tags/{tagId}/ideas](#get-apiv1tagstagidideas): List all ideas for tag `tagId`
 
 ### **Users** 
 #### **POST `/api/v1/users`** 
