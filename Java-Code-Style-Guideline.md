@@ -282,7 +282,7 @@ public interface IMySevice {}
 ### Naming
 
 Each unit test class must end with a `Test` suffix.
-Each integration test class must end with a `IntegTest` suffix.
+Each integration test class must end with a `IntegrationTest` suffix.
 
 ##### Method names
 
